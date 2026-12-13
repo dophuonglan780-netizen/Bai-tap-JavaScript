@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 7: Máy tính biểu thức nhanh</title>
+
+    <script language="JavaScript">
+
+        // Họ tên: Nguyễn Văn A - MSV: 12345678
+
+        /*
+            Bài 7: Máy tính biểu thức nhanh với eval()
+            và sự kiện onFocus / onBlur
+        */
+
+        // Hàm tính biểu thức
+        function TinhBieuThuc() {
+
+            var xau = document.getElementById("bieuthuc").value;
+
+            // Kiểm tra ô nhập
+            if (xau.trim() == "") {
+                alert("Vui lòng nhập biểu thức!");
+                return;
+            }
+
+            try {
+
+                // Sử dụng eval() để tính biểu thức
+                var ketqua = eval(xau);
+
+                // Kiểm tra kết quả hợp lệ
+                if (typeof ketqua != "number" || !isFinite(ketqua)) {
+                    throw new Error("Biểu thức không hợp lệ!");
+                }
+
+                // Hiển thị kết quả
+                document.getElementById("kq").value = ketqua;
+
+            }
+            catch (loi) {
+
+                alert("Biểu thức không hợp lệ! Vui lòng nhập lại.");
+
+                document.getElementById("kq").value = "";
+
+            }
+
+        }
+
+        // Hàm xóa dữ liệu
+        function XoaDuLieu() {
+
+            document.getElementById("bieuthuc").value = "";
+
+            document.getElementById("kq").value = "";
+
+            document.getElementById("bieuthuc").focus();
+
+        }
+
+    </script>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background-color: #f0f3f8;
+            padding: 30px;
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+            background-color: white;
+            border: 2px solid #24518d;
+            padding: 30px 35px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #24518d;
+            font-size: 30px;
+            margin-bottom: 35px;
+        }
+
+        label {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        #bieuthuc {
+            width: 98%;
+            padding: 10px;
+            font-size: 22px;
+            margin-top: 20px;
+            border: 1px solid #777;
+            background-color: white;
+        }
+
+        #bieuthuc:focus {
+            background-color: #fff8bf;
+            outline: none;
+        }
+
+        .nut {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        input[type="button"] {
+            padding: 12px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .tinh {
+            background-color: #24518d;
+            color: white;
+            font-weight: bold;
+            border: 1px solid #111;
+        }
+
+        .xoa {
+            background-color: #dce3ed;
+            color: black;
+            border: 1px solid #777;
+            width: 120px;
+        }
+
+        .dong {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .dong label {
+            margin-right: 20px;
+        }
+
+        #kq {
+            width: 35%;
+            padding: 10px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #24518d;
+            background-color: #e4f3ff;
+            border: 1px solid #24518d;
+        }
+
+        .ghichu {
+            font-size: 17px;
+            font-style: italic;
+            color: gray;
+            margin-top: 25px;
+            line-height: 1.5;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>MÁY TÍNH BIỂU THỨC NHANH VỚI eval()</h1>
+
+        <label>
+            Nhập biểu thức số học
+            (ví dụ: (150000 * 2) - 50000):
+        </label>
+
+        <input type="text"
+               id="bieuthuc"
+               value=""
+               onfocus="this.style.backgroundColor='#fff8bf'"
+               onblur="this.style.backgroundColor='white'">
+
+        <div class="nut">
+
+            <input type="button"
+                   class="tinh"
+                   value="Tính biểu thức"
+                   onclick="TinhBieuThuc()">
+
+            <input type="button"
+                   class="xoa"
+                   value="Xóa"
+                   onclick="XoaDuLieu()">
+
+        </div>
+
+        <div class="dong">
+
+            <label>Kết quả:</label>
+
+            <input type="text" id="kq" readonly>
+
+        </div>
+
+        <p class="ghichu">
+            * Đặt con trỏ vào ô biểu thức để thấy sự kiện
+            onFocus (nền vàng nhạt) và rời khỏi ô để thấy sự kiện
+            onBlur (nền trắng).
+        </p>
+
+        <p class="back">
+            <a href="file:///C:/B%C3%A0i%20t%E1%BA%ADp%20thi%E1%BA%BFt%20k%E1%BA%BF%20website/index(1).html">← Quay về trang chủ</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 3: Tính tổng hai số</title>
+
+    <script language="JavaScript">
+
+        // Họ tên: Nguyễn Văn A - MSV: 12345678
+
+        /*
+            Bài 3: Tính tổng hai số từ Textbox
+        */
+
+        function ThucHien() {
+
+            var a = document.getElementById("a").value;
+            var b = document.getElementById("b").value;
+
+            // Kiểm tra dữ liệu nhập vào
+            if (a == "" || b == "") {
+                alert("Vui lòng nhập đầy đủ hai số!");
+                return;
+            }
+
+            // Ép kiểu sang số thực
+            a = parseFloat(a);
+            b = parseFloat(b);
+
+            // Kiểm tra dữ liệu có hợp lệ không
+            if (isNaN(a) || isNaN(b)) {
+                alert("Vui lòng nhập đúng dữ liệu số!");
+                return;
+            }
+
+            // Tính tổng hai số
+            var tong = a + b;
+
+            // Hiển thị kết quả
+            document.getElementById("kq").value = tong;
+        }
+
+    </script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f3f8;
+            padding: 30px;
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+            background-color: white;
+            border: 2px solid #24518d;
+            padding: 30px 50px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #24518d;
+            margin-bottom: 35px;
+        }
+
+        .dong {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            width: 40%;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 45%;
+            padding: 10px;
+            font-size: 20px;
+            border: 1px solid #777;
+        }
+
+        hr {
+            margin: 35px 0;
+            border: 0;
+            border-top: 1px solid #999;
+        }
+
+        .ketqua {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        input[type="button"] {
+            background-color: #24518d;
+            color: white;
+            border: 1px solid #111;
+            padding: 12px 25px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        input[type="button"]:hover {
+            background-color: #163b6b;
+        }
+
+        #kq {
+            background-color: #fff8bf;
+            color: red;
+            font-weight: bold;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>TÍNH TỔNG HAI SỐ</h1>
+
+        <div class="dong">
+            <label>Nhập số thứ 1:</label>
+            <input type="text" id="a">
+        </div>
+
+        <div class="dong">
+            <label>Nhập số thứ 2:</label>
+            <input type="text" id="b">
+        </div>
+
+        <hr>
+
+        <div class="ketqua">
+
+            <input type="button"
+                   value="Tính Tổng"
+                   onclick="ThucHien()">
+
+            <input type="text" id="kq" readonly>
+
+        </div>
+
+        <p class="back">
+            <a href="file:///C:/B%C3%A0i%20t%E1%BA%ADp%20thi%E1%BA%BFt%20k%E1%BA%BF%20website/index(1).html">← Quay về trang chủ</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

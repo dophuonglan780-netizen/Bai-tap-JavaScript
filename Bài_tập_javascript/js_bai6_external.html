@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 6: Nhúng file Javascript ngoài</title>
+
+    <!-- Nhúng file Javascript bên ngoài -->
+    <script language="JavaScript" src="C:\Bài tập thiết kế website\sohoc.js"></script>
+
+    <script language="JavaScript">
+
+        // Hàm thực hiện tính toán
+        function ThucHien() {
+
+            // Lấy giá trị x và y
+            var x = document.getElementById("x").value;
+            var y = document.getElementById("y").value;
+
+            // Kiểm tra dữ liệu nhập
+            if (x == "" || y == "") {
+                alert("Vui lòng nhập đầy đủ hai số!");
+                return;
+            }
+
+            // Kiểm tra dữ liệu có phải số không
+            if (isNaN(x) || isNaN(y)) {
+                alert("Vui lòng nhập đúng dữ liệu số!");
+                return;
+            }
+
+            // Ép kiểu sang số thực
+            x = parseFloat(x);
+            y = parseFloat(y);
+
+            // Gọi các hàm từ file sohoc.js
+            var tong = tongBinhPhuong(x, y);
+            var tbc = trungBinhCong(x, y);
+
+            // Hiển thị kết quả
+            document.getElementById("tong").value = tong;
+            document.getElementById("tbc").value = tbc;
+
+            // Thông báo xác nhận
+            alert("Tính toán thành công!");
+        }
+
+    </script>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background-color: #f0f3f8;
+            padding: 30px;
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+            background-color: white;
+            border: 2px solid #24518d;
+            padding: 30px 45px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #24518d;
+            margin-bottom: 35px;
+        }
+
+        .dong {
+            display: flex;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        label {
+            width: 40%;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 40%;
+            padding: 10px;
+            font-size: 20px;
+            border: 1px solid #777;
+        }
+
+        .nut {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        input[type="button"] {
+            background-color: #24518d;
+            color: white;
+            border: 1px solid #111;
+            padding: 12px 20px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        input[type="button"]:hover {
+            background-color: #163b6b;
+        }
+
+        .ketqua input {
+            background-color: #fff8bf;
+            color: red;
+            font-weight: bold;
+            border: 1px solid #24518d;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>NHÚNG FILE JAVASCRIPT NGOÀI (sohoc.js)</h1>
+
+        <div class="dong">
+            <label>Nhập số x:</label>
+            <input type="text" id="x">
+        </div>
+
+        <div class="dong">
+            <label>Nhập số y:</label>
+            <input type="text" id="y">
+        </div>
+
+        <div class="nut">
+            <input type="button"
+                   value="Tính Tổng bình phương & TBC"
+                   onclick="ThucHien()">
+        </div>
+
+        <div class="dong ketqua">
+            <label>Tổng bình phương (x² + y²):</label>
+            <input type="text" id="tong" readonly>
+        </div>
+
+        <div class="dong ketqua">
+            <label>Trung bình cộng (x + y)/2:</label>
+            <input type="text" id="tbc" readonly>
+        </div>
+
+        <p class="back">
+            <a href="file:///C:/B%C3%A0i%20t%E1%BA%ADp%20thi%E1%BA%BFt%20k%E1%BA%BF%20website/index(1).html">← Quay về trang chủ</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 4: Máy tính 4 phép toán</title>
+
+    <script language="JavaScript">
+
+        // Họ tên: Nguyễn Văn A - MSV: 12345678
+
+        /*
+            Bài 4: Máy tính 4 phép toán với Radio Button
+        */
+
+        function Tinh() {
+
+            var a = document.getElementById("a").value;
+            var b = document.getElementById("b").value;
+
+            // Kiểm tra dữ liệu nhập
+            if (a == "" || b == "") {
+                alert("Vui lòng nhập đầy đủ hai số!");
+                return;
+            }
+
+            a = parseFloat(a);
+            b = parseFloat(b);
+
+            if (isNaN(a) || isNaN(b)) {
+                alert("Vui lòng nhập đúng dữ liệu số!");
+                return;
+            }
+
+            // Lấy phép toán được chọn
+            var pheptoan = document.getElementsByName("pt");
+            var kq = 0;
+            var chon = false;
+
+            for (var i = 0; i < pheptoan.length; i++) {
+
+                if (pheptoan[i].checked) {
+
+                    chon = true;
+
+                    switch (pheptoan[i].value) {
+
+                        case "+":
+                            kq = a + b;
+                            break;
+
+                        case "-":
+                            kq = a - b;
+                            break;
+
+                        case "*":
+                            kq = a * b;
+                            break;
+
+                        case "/":
+                            if (b == 0) {
+                                alert("Không thể chia cho 0!");
+                                return;
+                            }
+                            kq = a / b;
+                            break;
+                    }
+                }
+            }
+
+            if (chon == false) {
+                alert("Vui lòng chọn phép toán!");
+                return;
+            }
+
+            // Hiển thị kết quả
+            document.getElementById("kq").value = kq;
+        }
+
+    </script>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background-color: #f0f3f8;
+            padding: 30px;
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+            background-color: white;
+            border: 2px solid #24518d;
+            padding: 30px 50px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #24518d;
+            margin-bottom: 40px;
+        }
+
+        .dong {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        label {
+            width: 35%;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 45%;
+            padding: 10px;
+            font-size: 20px;
+            border: 1px solid #777;
+        }
+
+        .radio {
+            width: 65%;
+            font-size: 20px;
+        }
+
+        .radio input {
+            margin-left: 15px;
+        }
+
+        hr {
+            margin: 35px 0;
+            border: 0;
+            border-top: 1px solid #999;
+        }
+
+        .ketqua {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        input[type="button"] {
+            background-color: #24518d;
+            color: white;
+            border: 1px solid #111;
+            padding: 12px 40px;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        input[type="button"]:hover {
+            background-color: #163b6b;
+        }
+
+        #kq {
+            background-color: #fff8bf;
+            color: red;
+            font-weight: bold;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>MÁY TÍNH 4 PHÉP TOÁN (RADIO BUTTON)</h1>
+
+        <div class="dong">
+            <label>Số thứ nhất:</label>
+            <input type="text" id="a">
+        </div>
+
+        <div class="dong">
+            <label>Số thứ hai:</label>
+            <input type="text" id="b">
+        </div>
+
+        <div class="dong">
+
+            <label>Chọn phép toán:</label>
+
+            <div class="radio">
+
+                <input type="radio" name="pt" value="+"> Cộng
+
+                <input type="radio" name="pt" value="-"> Trừ
+
+                <input type="radio" name="pt" value="*"> Nhân
+
+                <input type="radio" name="pt" value="/"> Chia
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="ketqua">
+
+            <input type="button" value="Tính" onclick="Tinh()">
+
+            <input type="text" id="kq" readonly>
+
+        </div>
+
+        <p class="back">
+            <a href="file:///C:/B%C3%A0i%20t%E1%BA%ADp%20thi%E1%BA%BFt%20k%E1%BA%BF%20website/index(1).html">← Quay về trang chủ</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

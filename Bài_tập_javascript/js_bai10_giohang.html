@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 10: Giỏ hàng thương mại điện tử</title>
+
+    <!-- Nhúng file JavaScript bên ngoài -->
+    <script language="JavaScript" src="C:\Bài tập thiết kế website\giohang.js"></script>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background-color: #f0f3f8;
+            padding: 25px;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            background-color: white;
+            border: 2px solid #24518d;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #24518d;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #777;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: yellow;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #edf5fc;
+        }
+
+        .soluong {
+            width: 65px;
+            padding: 6px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .thanhtien {
+            width: 130px;
+            padding: 6px;
+            text-align: right;
+            font-size: 15px;
+            background-color: #f8f8f8;
+            border: 1px solid #ccc;
+        }
+
+        .khungduoi {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-top: 25px;
+        }
+
+        .ben-trai {
+            width: 45%;
+        }
+
+        .ben-phai {
+            width: 45%;
+        }
+
+        select {
+            width: 100%;
+            padding: 7px;
+            font-size: 15px;
+            margin-top: 8px;
+        }
+
+        .thanhtoan {
+            margin-top: 22px;
+            line-height: 1.8;
+        }
+
+        .dong-tien {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .dong-tien label {
+            font-weight: bold;
+        }
+
+        .tong {
+            margin-top: 20px;
+        }
+
+        .tong input {
+            background-color: #fff8b5;
+            color: red;
+            font-size: 20px;
+            font-weight: bold;
+            border: 1px solid #d6b900;
+        }
+
+        .ketqua {
+            width: 140px;
+            padding: 7px;
+            text-align: right;
+            font-size: 15px;
+            border: 1px solid #ccc;
+            background-color: #f8f8f8;
+        }
+
+        .nut {
+            text-align: right;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 10px 20px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .capnhat {
+            background-color: #287e70;
+        }
+
+        .xacnhan {
+            background-color: #d92323;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+    </style>
+
+</head>
+
+<body onload="CapNhatGioHang()">
+
+    <div class="container">
+
+        <h1>GIỎ HÀNG THƯƠNG MẠI ĐIỆN TỬ TỰ ĐỘNG (giohang.js)</h1>
+
+        <!-- BẢNG SẢN PHẨM -->
+        <table>
+
+            <tr>
+                <th>STT</th>
+                <th>Tên sản phẩm</th>
+                <th>Đơn giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+            </tr>
+
+            <!-- Sản phẩm 1 -->
+            <tr>
+                <td>1</td>
+                <td style="text-align:left">
+                    Balo học sinh APD
+                </td>
+                <td>450.000đ</td>
+                <td>
+                    <input type="text"
+                           id="sl1"
+                           class="soluong"
+                           value="1"
+                           onchange="CapNhatGioHang()">
+                </td>
+                <td>
+                    <input type="text"
+                           id="tt1"
+                           class="thanhtien"
+                           readonly>
+                </td>
+            </tr>
+
+            <!-- Sản phẩm 2 -->
+            <tr>
+                <td>2</td>
+                <td style="text-align:left">
+                    Sách Thiết kế Web Thương mại Điện tử
+                </td>
+                <td>250.000đ</td>
+                <td>
+                    <input type="text"
+                           id="sl2"
+                           class="soluong"
+                           value="2"
+                           onchange="CapNhatGioHang()">
+                </td>
+                <td>
+                    <input type="text"
+                           id="tt2"
+                           class="thanhtien"
+                           readonly>
+                </td>
+            </tr>
+
+            <!-- Sản phẩm 3 -->
+            <tr>
+                <td>3</td>
+                <td style="text-align:left">
+                    Tai nghe Bluetooth X1
+                </td>
+                <td>890.000đ</td>
+                <td>
+                    <input type="text"
+                           id="sl3"
+                           class="soluong"
+                           value="1"
+                           onchange="CapNhatGioHang()">
+                </td>
+                <td>
+                    <input type="text"
+                           id="tt3"
+                           class="thanhtien"
+                           readonly>
+                </td>
+            </tr>
+
+        </table>
+
+        <!-- PHẦN TỔNG KẾT GIỎ HÀNG -->
+        <div class="khungduoi">
+
+            <!-- BÊN TRÁI -->
+            <div class="ben-trai">
+
+                <b>Chọn mã giảm giá:</b>
+
+                <select id="magiamgia"
+                        onchange="CapNhatGioHang()">
+
+                    <option value="0">
+                        Không có mã giảm giá
+                    </option>
+
+                    <option value="0.1" selected>
+                        APD10 - Giảm 10% đơn hàng sinh viên
+                    </option>
+
+                    <option value="0.2">
+                        APD20 - Giảm 20% đơn hàng
+                    </option>
+
+                </select>
+
+                <div class="thanhtoan">
+
+                    <b>Phương thức thanh toán:</b>
+                    <br>
+
+                    <input type="radio"
+                           name="thanhtoan"
+                           value="Thanh toán khi nhận hàng (COD)"
+                           checked>
+
+                    Thanh toán khi nhận hàng (COD)
+
+                    <br>
+
+                    <input type="radio"
+                           name="thanhtoan"
+                           value="Chuyển khoản ngân hàng">
+
+                    Chuyển khoản ngân hàng
+
+                </div>
+
+            </div>
+
+            <!-- BÊN PHẢI -->
+            <div class="ben-phai">
+
+                <div class="dong-tien">
+
+                    <label>Tạm tính:</label>
+
+                    <input type="text"
+                           id="tamtinh"
+                           class="ketqua"
+                           readonly>
+
+                </div>
+
+                <div class="dong-tien">
+
+                    <label>Phí vận chuyển:</label>
+
+                    <input type="text"
+                           id="phivanchuyen"
+                           class="ketqua"
+                           readonly>
+
+                </div>
+
+                <div class="dong-tien">
+
+                    <label>Giảm giá:</label>
+
+                    <input type="text"
+                           id="giamgia"
+                           class="ketqua"
+                           readonly>
+
+                </div>
+
+                <div class="dong-tien tong">
+
+                    <label>TỔNG THANH TOÁN:</label>
+
+                    <input type="text"
+                           id="tongthanhtoan"
+                           class="ketqua"
+                           readonly>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CÁC NÚT CHỨC NĂNG -->
+        <div class="nut">
+
+            <button type="button"
+                    class="capnhat"
+                    onclick="CapNhatGioHang()">
+
+                Cập nhật giỏ hàng
+
+            </button>
+
+            <button type="button"
+                    class="xacnhan"
+                    onclick="XacNhanDatHang()">
+
+                Xác nhận đặt hàng
+
+            </button>
+
+        </div>
+
+        <p class="back">
+            <a href="file:///C:/B%C3%A0i%20t%E1%BA%ADp%20thi%E1%BA%BFt%20k%E1%BA%BF%20website/index(1).html">← Quay về trang chủ</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

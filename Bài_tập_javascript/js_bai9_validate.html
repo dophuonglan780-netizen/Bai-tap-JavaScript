@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 9: Kiểm tra hợp lệ Form đăng ký</title>
+
+    <script language="JavaScript">
+
+        // Họ tên: Nguyễn Văn A - MSV: 12345678
+
+        /*
+            Bài 9: Kiểm tra hợp lệ biểu mẫu đăng ký
+            Sử dụng sự kiện onSubmit
+        */
+
+        function KiemTraForm() {
+
+            // Lấy dữ liệu từ các ô nhập
+            var hoten = document.getElementById("hoten").value;
+            var tendn = document.getElementById("tendn").value;
+            var matkhau = document.getElementById("matkhau").value;
+            var nhaplaimk = document.getElementById("nhaplaimk").value;
+            var sodienthoai = document.getElementById("sdt").value;
+
+            var thongbao = document.getElementById("thongbao");
+
+            // Kiểm tra không được bỏ trống
+            if (hoten.trim() == "" || tendn.trim() == "" ||
+                matkhau == "" || nhaplaimk == "" ||
+                sodienthoai.trim() == "") {
+
+                thongbao.innerHTML =
+                    "Lỗi: Vui lòng không bỏ trống bất kỳ ô nào!";
+
+                alert("Vui lòng nhập đầy đủ thông tin!");
+
+                return false;
+            }
+
+            // Kiểm tra mật khẩu phải khớp nhau
+            if (matkhau !== nhaplaimk) {
+
+                thongbao.innerHTML =
+                    "Lỗi: Mật khẩu nhập lại không khớp!";
+
+                alert("Mật khẩu và nhập lại mật khẩu không khớp!");
+
+                return false;
+            }
+
+            // Kiểm tra số điện thoại phải là chữ số
+            if (isNaN(sodienthoai) || sodienthoai.trim() == "") {
+
+                thongbao.innerHTML =
+                    "Lỗi: Số điện thoại phải là chuỗi số hợp lệ!";
+
+                alert("Số điện thoại phải là chữ số!");
+
+                return false;
+            }
+
+            // Kiểm tra số điện thoại chỉ chứa chữ số
+            if (!/^[0-9]+$/.test(sodienthoai)) {
+
+                thongbao.innerHTML =
+                    "Lỗi: Số điện thoại chỉ được chứa các chữ số!";
+
+                alert("Số điện thoại không hợp lệ!");
+
+                return false;
+            }
+
+            // Nếu tất cả dữ liệu hợp lệ
+            thongbao.innerHTML =
+                "Đăng ký thành công! Thông tin của bạn đã hợp lệ.";
+
+            alert("Đăng ký thành công!");
+
+            return false;
+        }
+
+    </script>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background-color: #f0f3f8;
+            padding: 30px;
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+            background-color: white;
+            border: 2px solid #24518d;
+            padding: 30px 35px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #24518d;
+            font-size: 28px;
+            margin-bottom: 35px;
+        }
+
+        .dong {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            width: 35%;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 45%;
+            padding: 10px;
+            font-size: 18px;
+            border: 1px solid #777;
+        }
+
+        .nut {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            padding: 10px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 0 5px;
+        }
+
+        input[type="submit"] {
+            background-color: #24518d;
+            color: white;
+            font-weight: bold;
+            border: 1px solid #111;
+        }
+
+        input[type="reset"] {
+            background-color: #dce3ed;
+            border: 1px solid #777;
+        }
+
+        #thongbao {
+            padding: 15px;
+            margin-top: 25px;
+            border: 1px solid #d92323;
+            background-color: #fff5f5;
+            color: #a52a2a;
+            font-size: 17px;
+            line-height: 1.5;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>KIỂM TRA HỢP LỆ FORM ĐĂNG KÝ (onSubmit)</h1>
+
+        <form onsubmit="return KiemTraForm()"
+              onreset="document.getElementById('thongbao').innerHTML='';">
+
+            <div class="dong">
+                <label>Họ và tên (*):</label>
+                <input type="text" id="hoten">
+            </div>
+
+            <div class="dong">
+                <label>Tên đăng nhập (*):</label>
+                <input type="text" id="tendn">
+            </div>
+
+            <div class="dong">
+                <label>Mật khẩu (*):</label>
+                <input type="password" id="matkhau">
+            </div>
+
+            <div class="dong">
+                <label>Nhập lại mật khẩu (*):</label>
+                <input type="password" id="nhaplaimk">
+            </div>
+
+            <div class="dong">
+                <label>Số điện thoại (*):</label>
+                <input type="text" id="sdt">
+            </div>
+
+            <div class="nut">
+
+                <input type="submit" value="Đăng ký">
+
+                <input type="reset" value="Nhập lại">
+
+            </div>
+
+        </form>
+
+        <div id="thongbao">
+            <strong>Quy tắc kiểm tra:</strong>
+            Không bỏ trống ô nào • Mật khẩu phải khớp nhau •
+            Số điện thoại phải là chữ số (isNaN).
+        </div>
+
+        <p class="back">
+            <a href="file:///C:/B%C3%A0i%20t%E1%BA%ADp%20thi%E1%BA%BFt%20k%E1%BA%BF%20website/index(1).html">← Quay về trang chủ</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

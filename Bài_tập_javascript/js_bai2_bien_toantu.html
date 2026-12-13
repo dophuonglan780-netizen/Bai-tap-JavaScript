@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 2: Biến, kiểu dữ liệu và toán tử điều kiện</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f8f9fa;
+            padding: 30px;
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+            border: 2px solid #24518d;
+            padding: 25px;
+            background-color: white;
+        }
+
+        h2 {
+            text-align: center;
+            color: #24518d;
+        }
+
+        h3 {
+            color: #24518d;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid gray;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #fff27a;
+            text-align: center;
+        }
+
+        .ketqua {
+            font-weight: bold;
+        }
+
+        .giaohang {
+            background-color: #f0fff4;
+            border: 1px solid #6acb83;
+            padding: 12px;
+            line-height: 1.8;
+        }
+
+        .mienphi {
+            color: green;
+            font-weight: bold;
+        }
+
+        .phiship {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>BÀI 2: BIẾN, KIỂU DỮ LIỆU & TOÁN TỬ ĐIỀU KIỆN</h2>
+
+        <script language="JavaScript">
+
+            // Họ tên: Nguyễn Văn A - MSV: 12345678
+
+            /*
+                Bài 2: Biến, kiểu dữ liệu và toán tử điều kiện
+            */
+
+            // 1. Khai báo 4 biến với 4 kiểu dữ liệu
+
+            var giaSanPham = 650000;
+            var tenSanPham = "Tai nghe X1";
+            var conHang = true;
+            var ghiChu = null;
+
+            document.write("<h3>1. Kiểm tra kiểu dữ liệu với toán tử typeof</h3>");
+
+            document.write("<table>");
+
+            document.write("<tr>");
+            document.write("<th>Tên biến</th>");
+            document.write("<th>Giá trị</th>");
+            document.write("<th>Kết quả typeof</th>");
+            document.write("</tr>");
+
+            document.write("<tr>");
+            document.write("<td>giaSanPham</td>");
+            document.write("<td>" + giaSanPham + "</td>");
+            document.write("<td class='ketqua'>" + typeof(giaSanPham) + "</td>");
+            document.write("</tr>");
+
+            document.write("<tr>");
+            document.write("<td>tenSanPham</td>");
+            document.write("<td>" + tenSanPham + "</td>");
+            document.write("<td class='ketqua'>" + typeof(tenSanPham) + "</td>");
+            document.write("</tr>");
+
+            document.write("<tr>");
+            document.write("<td>conHang</td>");
+            document.write("<td>" + conHang + "</td>");
+            document.write("<td class='ketqua'>" + typeof(conHang) + "</td>");
+            document.write("</tr>");
+
+            document.write("<tr>");
+            document.write("<td>ghiChu</td>");
+            document.write("<td>" + ghiChu + "</td>");
+            document.write("<td class='ketqua'>" + typeof(ghiChu) + "</td>");
+            document.write("</tr>");
+
+            document.write("</table>");
+
+            // 2. Phân biệt cộng chuỗi và cộng số
+
+            var A = "12" + 7.5;
+            var B = parseFloat("12") + 7.5;
+
+            document.write("<h3>2. Phân biệt cộng chuỗi và cộng số</h3>");
+
+            document.write("<p>");
+            document.write("- Phép tính var A = \"12\" + 7.5; ");
+            document.write("⇒ Kết quả: <b>" + A + "</b> ");
+            document.write("(kiểu: <i>" + typeof(A) + "</i> - nối chuỗi)");
+            document.write("</p>");
+
+            document.write("<p>");
+            document.write("- Phép tính var B = parseFloat(\"12\") + 7.5; ");
+            document.write("⇒ Kết quả: <b>" + B + "</b> ");
+            document.write("(kiểu: <i>" + typeof(B) + "</i> - cộng số học)");
+            document.write("</p>");
+
+            // 3. Sử dụng toán tử điều kiện kiểm tra phí giao hàng
+
+            document.write("<h3>3. Ứng dụng toán tử điều kiện (?) kiểm tra phí giao hàng</h3>");
+
+            var donHang1 = 650000;
+            var donHang2 = 320000;
+
+            var phiShip1 = (donHang1 >= 500000)
+                ? "Miễn phí vận chuyển"
+                : "Phí ship 30.000đ";
+
+            var phiShip2 = (donHang2 >= 500000)
+                ? "Miễn phí vận chuyển"
+                : "Phí ship 30.000đ";
+
+            document.write("<div class='giaohang'>");
+
+            document.write("Đơn hàng 1 (<b>" + donHang1 + "đ</b>): ");
+            document.write("<span class='mienphi'>" + phiShip1 + "</span>");
+            document.write("<br>");
+
+            document.write("Đơn hàng 2 (<b>" + donHang2 + "đ</b>): ");
+            document.write("<span class='phiship'>" + phiShip2 + "</span>");
+
+            document.write("</div>");
+
+        </script>
+
+        <p style="text-align:center; margin-top:25px;">
+            <a href="file:///C:/B%C3%A0i%20t%E1%BA%ADp%20thi%E1%BA%BFt%20k%E1%BA%BF%20website/index(1).html">← Quay về trang chủ</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

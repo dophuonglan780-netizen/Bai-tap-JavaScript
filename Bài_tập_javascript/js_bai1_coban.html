@@ -1,0 +1,123 @@
+
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 1: Làm quen với Javascript</title>
+
+    <script language="JavaScript">
+
+        // Họ tên: Nguyễn Văn A - MSV: 12345678
+
+        /*
+            Bài 1: Lời chào khách hàng và hiển thị ngày giờ
+            Học phần: Thiết kế Web thương mại điện tử
+        */
+
+        var xacnhan = confirm("Bạn có muốn truy cập cửa hàng APD Shop?");
+
+        if (xacnhan == true) {
+            alert("Chào mừng bạn đến với cửa hàng APD Shop!");
+        }
+
+    </script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f8f9fa;
+            padding: 30px;
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+            border: 2px solid #24518d;
+            padding: 25px;
+            background-color: white;
+        }
+
+        h2 {
+            text-align: center;
+            color: #24518d;
+            margin-top: 0;
+        }
+
+        .loichao {
+            background-color: #f0f5ff;
+            border: 1px solid #b5cbed;
+            padding: 15px;
+            line-height: 1.6;
+        }
+
+        .noidung {
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        input[type="button"] {
+            background-color: #24518d;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        input[type="button"]:hover {
+            background-color: #163b6b;
+        }
+
+        #ngaygio {
+            background-color: #fff8bf;
+            border: 1px solid #e0c900;
+            padding: 12px;
+            margin-top: 15px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>BÀI 1: LÀM QUEN VỚI NGÔN NGỮ JAVASCRIPT</h2>
+
+        <div class="loichao">
+
+            <script language="JavaScript">
+
+                document.write("<b>Xin chào quý khách!</b> Cảm ơn bạn đã ghé thăm hệ thống bán hàng trực tuyến <b>APD Shop.</b><br>");
+
+                if (xacnhan == true) {
+                    document.write("Trạng thái xác nhận truy cập: <b>Đồng ý</b>");
+                }
+                else {
+                    document.write("Trạng thái xác nhận truy cập: <b>Không đồng ý</b>");
+                }
+
+            </script>
+
+        </div>
+
+        <div class="noidung">
+
+            <p>
+                Nhấn nút bên dưới để xem ngày giờ hiện tại của hệ thống
+                (gắn câu lệnh JS trực tiếp vào sự kiện onclick):
+            </p>
+
+            <input type="button"
+                   value="Xem ngày hôm nay"
+                   onclick="var ngay = new Date(); document.getElementById('ngaygio').innerHTML = '<b>Chào bạn!</b> Hôm nay là: ' + ngay;">
+
+            <div id="ngaygio">
+                <b>Chào bạn!</b> Nhấn nút để xem ngày giờ hôm nay.
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

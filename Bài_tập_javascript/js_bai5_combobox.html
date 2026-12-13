@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 5: Máy tính tự động với ComboBox</title>
+
+    <script language="JavaScript">
+
+        // Họ tên: Nguyễn Văn A - MSV: 12345678
+
+        /*
+            Bài 5: Máy tính tự động với ComboBox và sự kiện onChange
+        */
+
+        function TinhTheoCombo() {
+
+            // Lấy giá trị hai số
+            var a = document.getElementById("a").value;
+            var b = document.getElementById("b").value;
+
+            // Lấy phép toán được chọn
+            var pheptoan = document.getElementById("pheptoan").value;
+
+            // Lấy ô kết quả
+            var kq = document.getElementById("kq");
+
+            // Kiểm tra dữ liệu nhập
+            if (a == "" || b == "") {
+                kq.value = "Vui lòng nhập đủ hai số";
+                return;
+            }
+
+            a = parseFloat(a);
+            b = parseFloat(b);
+
+            if (isNaN(a) || isNaN(b)) {
+                kq.value = "Dữ liệu không hợp lệ";
+                return;
+            }
+
+            // Kiểm tra đã chọn phép toán chưa
+            if (pheptoan == "") {
+                kq.value = "";
+                return;
+            }
+
+            var ketqua;
+
+            // Thực hiện phép tính
+            switch (pheptoan) {
+
+                case "+":
+                    ketqua = a + b;
+                    break;
+
+                case "-":
+                    ketqua = a - b;
+                    break;
+
+                case "*":
+                    ketqua = a * b;
+                    break;
+
+                case "/":
+                    if (b == 0) {
+                        kq.value = "Không thể chia cho 0";
+                        return;
+                    }
+
+                    ketqua = a / b;
+                    break;
+            }
+
+            // Hiển thị kết quả
+            kq.value = ketqua;
+        }
+
+    </script>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background-color: #f0f3f8;
+            padding: 30px;
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+            background-color: white;
+            border: 2px solid #24518d;
+            padding: 30px 50px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #24518d;
+            font-size: 32px;
+            margin-bottom: 45px;
+        }
+
+        .dong {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        label {
+            width: 38%;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        input[type="text"], select {
+            width: 45%;
+            padding: 10px;
+            font-size: 20px;
+            border: 1px solid #777;
+        }
+
+        select {
+            background-color: white;
+        }
+
+        #kq {
+            background-color: #fff8bf;
+            color: red;
+            font-weight: bold;
+            border: 2px solid #24518d;
+        }
+
+        .ghichu {
+            font-size: 18px;
+            font-style: italic;
+            color: gray;
+            margin-top: 40px;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>MÁY TÍNH TỰ ĐỘNG (COMBOBOX - ONCHANGE)</h1>
+
+        <div class="dong">
+            <label>Nhập số thứ 1:</label>
+            <input type="text" id="a" oninput="TinhTheoCombo()">
+        </div>
+
+        <div class="dong">
+            <label>Nhập số thứ 2:</label>
+            <input type="text" id="b" oninput="TinhTheoCombo()">
+        </div>
+
+        <div class="dong">
+            <label>Chọn phép toán:</label>
+
+            <select id="pheptoan" onchange="TinhTheoCombo()">
+
+                <option value="">Chọn phép toán</option>
+                <option value="+">Cộng (+)</option>
+                <option value="-">Trừ (-)</option>
+                <option value="*">Nhân (*)</option>
+                <option value="/">Chia (/)</option>
+
+            </select>
+        </div>
+
+        <div class="dong">
+            <label>Kết quả tự động:</label>
+            <input type="text" id="kq" readonly>
+        </div>
+
+        <p class="ghichu">
+            * Thay đổi lựa chọn trong ComboBox để thấy sự kiện
+            onChange tự động tính kết quả.
+        </p>
+
+        <p class="back">
+            <a href="file:///C:/B%C3%A0i%20t%E1%BA%ADp%20thi%E1%BA%BFt%20k%E1%BA%BF%20website/index(1).html">← Quay về trang chủ</a>
+        </p>
+
+    </div>
+
+</body>
+</html>
